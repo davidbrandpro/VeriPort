@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriPort - Solana Career Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@solana/web3.js@1.91.4/lib/index.iife.min.js"></script>
+    <script src="https://unpkg.com/lucide-react@0.378.0/dist/lucide.min.js"></script>
+    
+    <style>
+        /* Base Styling */
+        body { font-family: 'Inter', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        /* Glassmorphism Classes */
+        .glass-sidebar {
+            background: rgba(23, 37, 84, 0.5); /* indigo-900/50 */
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(55, 65, 81, 0.5); /* slate-700/50 */
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.7); /* slate-900/70 */
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; } /* slate-800 */
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; } /* slate-700 */
+        ::-webkit-scrollbar-thumb:hover { background: #475569; } /* slate-600 */
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+
+        /* Landing Page Gradient */
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 0%, rgba(67, 56, 202, 0.3), rgba(15, 23, 42, 0) 40%);
+        }
+        .feature-card {
+            background: rgba(30, 41, 59, 0.5); /* slate-800/50 */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5); /* slate-700/50 */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-50 overflow-hidden">
+
+    <div id="landing-page" class="h-screen overflow-y-auto overflow-x-hidden">
+        <header class="fixed top-0 left-0 right-0 z-20 glass-nav">
+            <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center px-2">
+                    <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 2.7c.9-.9 2.5-.9 3.4 0l5.5 5.5c.9.9.9 2.5 0 3.4l-5.5 5.5c-.9.9-2.5.9-3.4 0l-5.5-5.5c-.9-.9-.9-2.5 0-3.4l5.5-5.5Z"/><path d="M10 10l4 4"/><path d="m14 10-4 4"/></svg>
+                    <h2 class="ml-2 text-xl font-bold text-white">VeriPort</h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-sm font-medium text-slate-300 hover:text-white">Features</a>
+                    <a href="#how-it-works" class="text-sm font-medium text-slate-300 hover:text-white">How It Works</a>
+                </div>
+                <button id="launch-app-button" class="px-5 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition-all">
+                    Launch App
+                </button>
+            </nav>
+        </header>
+
+        <main class="relative pt-32 pb-20 md:pt-48 md:pb-32 hero-gradient">
+            <div class="container mx-auto max-w-7xl px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                    Your Professional Identity,
+                    <br class="hidden md:block" />
+                    <span class="text-indigo-400">Verified On-Chain.</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-300">
+                    VeriPort is a decentralized career wallet that lets you own your achievements.
+                    Prove your employment, skills, and contributions with verifiable, tamper-proof credentials.
+                </p>
+                <div class="mt-10 flex flex-col md:flex-row gap-4 justify-center">
+                    <button id="launch-app-button-hero" class="w-full md:w-auto flex items-center justify-center px-8 py-4 text-lg font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition-all">
+                        Launch App & Connect
+                    </button>
+                    <a href="#features" class="w-full md:w-auto flex items-center justify-center px-8 py-4 text-lg font-medium text-slate-100 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-all border border-slate-600">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <section id="features" class="py-20 bg-slate-900">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white">A New Standard for Trust in Hiring.</h2>
+                <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mt-4">
+                    For candidates, employers, and recruiters. VeriPort creates a single source of truth.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <div class="feature-card p-8 rounded-2xl">
+                        <i data-lucide="layout-grid" class="w-10 h-10 text-indigo-400"></i>
+                        <h3 class="text-2xl font-semibold text-white mt-6">My VeriPort</h3>
+                        <p class="text-slate-300 mt-2">
+                            A decentralized wallet to hold all your professional credentials as NFTs.
+                            Own your "Proof of Employment," "Proof of Skill," and "Proof of Hackathon."
+                        </p>
+                    </div>
+                    <div class="feature-card p-8 rounded-2xl">
+                        <i data-lucide="landmark" class="w-10 h-10 text-indigo-400"></i>
+                        <h3 class="text-2xl font-semibold text-white mt-6">Trustless Bounties</h3>
+                        <p class="text-slate-300 mt-2">
+                            Employers and recruiters can lock bounties in an on-chain escrow.
+                            Funds are released automatically, guaranteeing payment for successful placements.
+                        </p>
+                    </div>
+                    <div class="feature-card p-8 rounded-2xl">
+                        <i data-lucide="award" class="w-10 h-10 text-indigo-400"></i>
+                        <h3 class="text-2xl font-semibold text-white mt-6">Issue Certificates</h3>
+                        <p class="text-slate-300 mt-2">
+                            Verified issuers (companies, bootcamps, hackathons) can mint
+                            tamper-proof credentials directly to a candidate's wallet.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="py-20 bg-slate-900/50">
+             <div class="container mx-auto max-w-7xl px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-center text-white">How It Works</h2>
+                 <div class="mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="flex flex-col items-center p-6">
+                        <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-600 text-white text-2xl font-bold">1</div>
+                        <h3 class="text-xl font-semibold text-white mt-6">Get Certified</h3>
+                        <p class="text-slate-400 mt-2">Receive on-chain credentials (sNFTs) from employers or hackathons in the "Issue Certificates" hub.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6">
+                        <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-600 text-white text-2xl font-bold">2</div>
+                        <h3 class="text-xl font-semibold text-white mt-6">Build Your VeriPort</h3>
+                        <p class="text-slate-400 mt-2">All your sNFTs appear in "My VeriPort," creating a single, verifiable career history.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6">
+                        <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-600 text-white text-2xl font-bold">3</div>
+                        <h3 class="text-xl font-semibold text-white mt-6">Secure Bounties</h3>
+                        <p class="text-slate-400 mt-2">Recruiters and employers lock placement fees in the "Bounties" escrow to guarantee your payout.</p>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <footer class="py-16 bg-slate-900 border-t border-slate-800">
+            <div class="container mx-auto max-w-7xl px-6 text-center">
+                <div class="flex items-center justify-center px-2">
+                    <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 2.7c.9-.9 2.5-.9 3.4 0l5.5 5.5c.9.9.9 2.5 0 3.4l-5.5 5.5c-.9.9-2.5.9-3.4 0l-5.5-5.5c-.9-.9-.9-2.5 0-3.4l5.5-5.5Z"/><path d="M10 10l4 4"/><path d="m14 10-4 4"/></svg>
+                    <h2 class="ml-2 text-xl font-bold text-white">VeriPort</h2>
+                </div>
+                <p class="text-slate-400 mt-4 text-sm">Decentralizing professional trust on Solana.</p>
+            </div>
+        </footer>
+    </div>
+    <div id="app-container" class="flex h-screen overflow-hidden hidden">
+        
+        <aside id="sidebar" class="hidden md:flex flex-col w-64 h-screen px-4 py-8 glass-sidebar">
+            <div class="flex items-center px-2 mb-10">
+                <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 2.7c.9-.9 2.5-.9 3.4 0l5.5 5.5c.9.9.9 2.5 0 3.4l-5.5 5.5c-.9.9-2.5.9-3.4 0l-5.5-5.5c-.9-.9-.9-2.5 0-3.4l5.5-5.5Z"/><path d="M10 10l4 4"/><path d="m14 10-4 4"/></svg>
+                <h2 class="ml-2 text-xl font-bold text-white">VeriPort</h2>
+            </div>
+            
+            <nav class="flex-1 space-y-2">
+                <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-slate-200 bg-indigo-600" data-page="wallet">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                    <span class="ml-3 font-medium">My VeriPort</span>
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-700" data-page="bounties">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                    <span class="ml-3 font-medium">Bounties</span>
+                </a>
+                <a href="#" class="nav-link flex items-center px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-700" data-page="attestation">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span class="ml-3 font-medium">Issue Certificates</span>
+                </a>
+            </nav>
+            
+            <div id="wallet-info-sidebar" class="mt-auto space-y-2">
+                <div class="px-4 py-3 rounded-lg bg-slate-800">
+                    <p id="wallet-name-sidebar" class="text-sm font-medium text-white">Phantom</p>
+                    <p id="wallet-address-sidebar" class="text-xs text-slate-400">....</p>
+                </div>
+                <button id="disconnect-button" class="w-full flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium text-rose-400 bg-rose-900/50 hover:bg-rose-900">
+                    <i data-lucide="log-out" class="w-4 h-4 mr-2"></i>
+                    Disconnect
+                </button>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col h-screen overflow-y-auto">
+            <header id="mobile-header" class="sticky top-0 z-10 flex items-center justify-between p-4 glass-nav md:hidden">
+                <div class="flex items-center px-2">
+                    <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 2.7c.9-.9 2.5-.9 3.4 0l5.5 5.5c.9.9.9 2.5 0 3.4l-5.5 5.5c-.9.9-2.5.9-3.4 0l-5.5-5.5c-.9-.9-.9-2.5 0-3.4l5.5-5.5Z"/><path d="M10 10l4 4"/><path d="m14 10-4 4"/></svg>
+                    <h2 class="ml-2 text-xl font-bold text-white">VeriPort</h2>
+                </div>
+                <button id="connect-button-mobile" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500">
+                    Connect Wallet
+                </button>
+            </header>
+
+            <main id="page-container" class="flex-1 p-6 md:p-10 pb-20 md:pb-10">
+                </main>
+
+            <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-10 flex justify-around p-2 glass-nav border-t border-slate-700">
+                <a href="#" class="mobile-nav-link flex-1 flex flex-col items-center px-2 py-2 rounded-lg text-slate-200" data-page="wallet">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                    <span class="text-xs mt-1">My VeriPort</span>
+                </a>
+                <a href="#" class="mobile-nav-link flex-1 flex flex-col items-center px-2 py-2 rounded-lg text-slate-400" data-page="bounties">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                    <span class="text-xs mt-1">Bounties</span>
+                </a>
+                <a href="#" class="mobile-nav-link flex-1 flex flex-col items-center px-2 py-2 rounded-lg text-slate-400" data-page="attestation">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span class="text-xs mt-1">Issue</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    <div id="connect-view" class="fixed inset-0 z-50 bg-slate-900 flex items-center justify-center p-4 hidden">
+        <div class="flex flex-col items-center justify-center h-full text-center">
+            <div class="p-10 bg-slate-800 rounded-2xl shadow-2xl max-w-md">
+                <div class="flex items-center justify-center px-2">
+                    <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 2.7c.9-.9 2.5-.9 3.4 0l5.5 5.5c.9.9.9 2.5 0 3.4l-5.5 5.5c-.9.9-2.5.9-3.4 0l-5.5-5.5c-.9-.9-.9-2.5 0-3.4l5.5-5.5Z"/><path d="M10 10l4 4"/><path d="m14 10-4 4"/></svg>
+                    <h2 class="ml-2 text-xl font-bold text-white">VeriPort</h2>
+                </div>
+                <h1 class="mt-6 text-3xl font-bold text-white">Welcome to VeriPort</h1>
+                <p class="mt-4 text-lg text-slate-300">
+                    Your on-chain professional identity. Connect your Solana wallet to view
+                    your credentials and manage recruitment escrows.
+                </p>
+                <div class="mt-8 w-full flex justify-center">
+                    <button id="connect-button-main" class="!bg-indigo-600 !hover:bg-indigo-500 !text-lg !font-medium !text-white !px-6 !py-4 !rounded-lg !transition-all">
+                        Connect Wallet
+                    </button>
+                </div>
+                <p id="connect-error" class="mt-4 text-xs text-rose-400 hidden">
+                    Could not find Phantom wallet. Please install the extension.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toaster" class="fixed bottom-5 right-5 z-50 p-4 rounded-lg text-white font-medium shadow-lg transition-all translate-x-[120%]" role="alert">
+        <span>Sample message</span>
+    </div>
+
+    <div id="modal-backdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div id="modal-content" class="bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-700">
+            </div>
+    </div>
+
+    
+    <script>
+        // --- SCRIPT DESCRIPTION ---
+        // This is a vanilla JavaScript single-page application.
+        // - "My VeriPort" is REAL: It connects to your wallet and fetches real NFTs from Devnet.
+        // - "Bounties" & "Issue Certificates" are UI PROTOTYPES: They show the user interface
+        //   but do not send transactions. You would connect them to your smart contract as a next step.
+        
+        // --- Solana Configuration ---
+        const DEVNET_URL = solanaWeb3.clusterApiUrl("devnet");
+        const connection = new solanaWeb3.Connection(DEVNET_URL);
+        const APP_SYMBOL = "VERI"; // The symbol of our app's NFTs
+        const METADATA_PROGRAM_ID = new solanaWeb3.PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
+
+        // --- Application State ---
+        let state = {
+            connected: false,
+            publicKey: null,
+            walletName: "",
+            nfts: [], // Cache NFTs
+        };
+
+        // --- Page Templates ---
+        const templates = {
+            wallet: `
+                <div class="animate-fade-in">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-white">My VeriPort (REAL)</h1>
+                            <p class="text-slate-400 mt-1">Fetching your real sNFT credentials from Devnet...</p>
+                        </div>
+                        <button id="share-link-button" class="mt-4 md:mt-0 flex items-center px-5 py-3 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500">
+                            <i data-lucide="share-2" class="w-4 h-4 mr-2"></i>
+                            Create Shareable Link
+                        </button>
+                    </div>
+                    <div id="nft-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        ${Array(4).fill().map(() => `
+                            <div class="bg-slate-800 rounded-xl shadow-lg border border-slate-700 animate-pulse">
+                                <div class="aspect-square w-full bg-slate-700 rounded-t-xl"></div>
+                                <div class="p-5">
+                                    <div class="h-4 bg-slate-700 rounded w-3/4 mb-2"></div>
+                                    <div class="h-3 bg-slate-700 rounded w-1/2 mb-4"></div>
+                                    <div class="h-3 bg-slate-700 rounded w-full"></div>
+                                    <div class="h-3 bg-slate-700 rounded w-full mt-2"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`,
+            
+            bounties: `
+                <div class="animate-fade-in max-w-5xl mx-auto">
+                    <h1 class="text-3xl font-bold text-white mb-2">Bounties (UI Prototype)</h1>
+                    <p class="text-slate-400 mb-8">Create, explore, and manage on-chain recruitment bounties.</p>
+                    
+                    <div class="flex border-b border-slate-700 mb-8">
+                        <button class="bounty-tab-button -mb-px px-6 py-3 border-b-2 border-indigo-500 text-white font-medium" data-tab="create">Create Bounty</button>
+                        <button class="bounty-tab-button px-6 py-3 border-b-2 border-transparent text-slate-400 hover:text-white font-medium" data-tab="explore">Explore Bounties</button>
+                        <button class="bounty-tab-button px-6 py-3 border-b-2 border-transparent text-slate-400 hover:text-white font-medium" data-tab="my-bounties">My Bounties</button>
+                    </div>
+
+                    <div id="bounty-tab-content">
+                        <div id="tab-create">
+                            <form id="escrow-form" class="space-y-6 p-8 bg-slate-800 rounded-2xl border border-slate-700 max-w-3xl mx-auto">
+                                <h3 class="text-xl font-semibold text-white">Create a New Bounty</h3>
+                                <div>
+                                    <label for="employer-wallet" class="block text-sm font-medium text-slate-300">Employer Wallet (Funder)</label>
+                                    <input type="text" id="employer-wallet" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" value="${state.publicKey?.toBase58()}" disabled />
+                                </div>
+                                <div>
+                                    <label for="recruiter-wallet" class="block text-sm font-medium text-slate-300">Recruiter Wallet (Recipient)</label>
+                                    <input name="recruiter-wallet" type="text" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="Recruiter's wallet address" required />
+                                </div>
+                                <div>
+                                    <label for="candidate-wallet" class="block text-sm font-medium text-slate-300">Candidate Wallet</label>
+                                    <input name="candidate-wallet" type="text" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="Candidate's wallet address" required />
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="md:col-span-2">
+                                        <label for="bounty-amount" class="block text-sm font-medium text-slate-300">Bounty Amount</label>
+                                        <input name="bounty-amount" type="number" step="0.01" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="e.g., 5" required />
+                                    </div>
+                                    <div>
+                                        <label for="bounty-token" class="block text-sm font-medium text-slate-300">Token</label>
+                                        <select name="bounty-token" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700">
+                                            <option value="SOL">SOL (v1.0)</option>
+                                            <option value="USDC" disabled>USDC (v2)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="probation-days" class="block text-sm font-medium text-slate-300">Probation Period (Days)</label>
+                                    <input name="probation-days" type="number" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="e.g., 90" required />
+                                </div>
+                                <button type="submit" class="w-full flex justify-center items-center px-6 py-4 text-lg font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition-all">
+                                    Create & Fund Bounty (Prototype)
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div id="tab-explore" class="hidden">
+                            <div class="text-center p-10 bg-slate-800 rounded-lg">
+                                <i data-lucide="shield-off" class="w-16 h-16 mx-auto text-slate-500"></i>
+                                <h3 class="mt-4 text-xl font-medium text-white">No Bounties Found.</h3>
+                                <p class="text-slate-400 mt-2">This is a prototype. A real app would list all public bounties here.</p>
+                            </div>
+                        </div>
+
+                        <div id="tab-my-bounties" class="hidden">
+                            <div class="text-center p-10 bg-slate-800 rounded-lg">
+                                <i data-lucide="shield-off" class="w-16 h-16 mx-auto text-slate-500"></i>
+                                <h3 class="mt-4 text-xl font-medium text-white">No Bounties Found.</h3>
+                                <p class="text-slate-400 mt-2">This is a prototype. A real app would list bounties you've created or are a part of.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>`,
+
+            attestation: `
+                <div class="animate-fade-in max-w-3xl mx-auto">
+                    <h1 class="text-3xl font-bold text-white mb-2">Issue Certificates (UI Prototype)</h1>
+                    <p class="text-slate-400 mb-8">This form demonstrates minting an sNFT. Use a 3rd party tool like Smithii to mint a test sNFT to see it appear in your wallet.</p>
+                    <form id="attestation-form" class="space-y-6 p-8 bg-slate-800 rounded-2xl border border-slate-700">
+                        <div>
+                            <label for="issuer-name" class="block text-sm font-medium text-slate-300">Issuer Name (Your Wallet)</label>
+                            <input type="text" id="issuer-name" name="issuer-name" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" value="${state.publicKey?.toBase58()}" readonly />
+                        </div>
+                        <div>
+                            <label for="recipient-wallet" class="block text-sm font-medium text-slate-300">Recipient Wallet</label>
+                            <input name="recipient-wallet" type="text" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="Candidate's .sol name or wallet address" required />
+                        </div>
+                        <div>
+                            <label for="attestation-type" class="block text-sm font-medium text-slate-300">Certificate Type</label>
+                            <select name="attestation-type" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700">
+                                <option value="PoE">Proof of Employment</option>
+                                <option value="Hackathon">Proof of Hackathon</option>
+                                <option value="Skill">Proof of Skill</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="credential-title" class="block text-sm font-medium text-slate-300">Certificate Title</label>
+                            <input name="credential-title" type="text" class="mt-1 block w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700" placeholder="e.g., Senior Software Engineer" required />
+                        </div>
+                        <button type="submit" class="w-full flex justify-center items-center px-6 py-4 text-lg font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition-all">
+                            Mint Certificate (Prototype)
+                        </button>
+                    </form>
+                </div>`,
+            
+            'share-modal': (nfts) => `
+                <form id="share-form" class="flex flex-col h-full">
+                    <div class="flex items-center justify-between p-6 border-b border-slate-700">
+                        <h3 class="text-xl font-medium text-white">Create Shareable Link</h3>
+                        <button type="button" id="modal-close-button" class="text-slate-400 hover:text-white">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <p class="p-6 text-sm text-slate-300">Select *only* the credentials you want to share. We'll generate a unique link for you.</p>
+                    <div class="flex-1 p-6 space-y-4 overflow-y-auto" style="max-height: 40vh;">
+                        ${nfts && nfts.length > 0 ? nfts.map(nft => `
+                            <label for="share-${nft.id}" class="flex items-center p-4 rounded-lg bg-slate-900 border border-slate-700 hover:bg-slate-700 cursor-pointer">
+                                <input id="share-${nft.id}" name="nft-ids" value="${nft.id}" type="checkbox" class="h-5 w-5 rounded bg-slate-800 border-slate-600 text-indigo-600 focus:ring-indigo-500" />
+                                <div class="ml-4">
+                                    <p class="font-medium text-white">${nft.name}</p>
+                                    <p class="text-sm text-slate-400">Issued by: ${nft.issuer}</p>
+                                </div>
+                            </label>
+                        `).join('') : '<p class="text-slate-400 text-center">You have no credentials to share.</p>'}
+                    </div>
+                    <div class="p-6 mt-auto border-t border-slate-700 bg-slate-800/50 rounded-b-2xl">
+                        <button type="submit" class="w-full flex justify-center items-center px-5 py-3 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-500">
+                            Generate Link
+                        </button>
+                        <div id="share-link-output" class="hidden mt-4 p-4 rounded-lg bg-slate-900">
+                            <p class="text-sm text-slate-400">Your private link is ready:</p>
+                            <input type="text" id="share-link-input" class="mt-2 w-full px-3 py-2 text-sm text-indigo-300 bg-slate-800 rounded border border-slate-700" readonly />
+                        </div>
+                    </div>
+                </form>`
+        };
+
+        // --- DOM Elements ---
+        const landingPage = document.getElementById('landing-page');
+        const appContainer = document.getElementById('app-container');
+        const pageContainer = document.getElementById('page-container');
+        const connectView = document.getElementById('connect-view');
+        const connectButtonMain = document.getElementById('connect-button-main');
+        const connectButtonMobile = document.getElementById('connect-button-mobile');
+        const launchAppButton = document.getElementById('launch-app-button');
+        const launchAppButtonHero = document.getElementById('launch-app-button-hero');
+        const connectError = document.getElementById('connect-error');
+        const sidebar = document.getElementById('sidebar');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileHeader = document.getElementById('mobile-header');
+        const disconnectButton = document.getElementById('disconnect-button');
+        const walletInfoSidebar = document.getElementById('wallet-info-sidebar');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+
+        // --- UI Functions ---
+
+        function showPage(pageName) {
+            if (!templates[pageName]) return;
+            
+            // Render template
+            pageContainer.innerHTML = templates[pageName];
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('text-slate-200', link.dataset.page === pageName);
+                link.classList.toggle('bg-indigo-600', link.dataset.page === pageName);
+                link.classList.toggle('text-slate-400', link.dataset.page !== pageName);
+                link.classList.toggle('hover:bg-slate-700', link.dataset.page !== pageName);
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.classList.toggle('text-slate-200', link.dataset.page === pageName);
+                link.classList.toggle('text-slate-400', link.dataset.page !== pageName);
+            });
+
+            // Replace all icon placeholders
+            lucide.createIcons();
+
+            // --- Page-specific logic ---
+            if (pageName === 'wallet') {
+                fetchAndRenderNfts();
+                // Add event listener for the new share button
+                const shareButton = document.getElementById('share-link-button');
+                if (shareButton) {
+                    shareButton.onclick = () => { 
+                        openModal(templates['share-modal'](state.nfts || []));
+                    };
+                }
+            }
+            
+            if (pageName === 'bounties') {
+                const tabs = document.querySelectorAll('.bounty-tab-button');
+                const tabContents = {
+                    create: document.getElementById('tab-create'),
+                    explore: document.getElementById('tab-explore'),
+                    'my-bounties': document.getElementById('tab-my-bounties')
+                };
+
+                tabs.forEach(tab => {
+                    tab.onclick = () => {
+                        // Deactivate all
+                        tabs.forEach(t => {
+                            t.classList.remove('border-indigo-500', 'text-white');
+                            t.classList.add('border-transparent', 'text-slate-400', 'hover:text-white');
+                        });
+                        Object.values(tabContents).forEach(content => content.classList.add('hidden'));
+
+                        // Activate clicked
+                        tab.classList.add('border-indigo-500', 'text-white');
+                        tab.classList.remove('border-transparent', 'text-slate-400', 'hover:text-white');
+                        tabContents[tab.dataset.tab].classList.remove('hidden');
+                    };
+                });
+                
+                // Add form listener
+                const escrowForm = document.getElementById('escrow-form');
+                escrowForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    showToaster("This feature is a UI prototype. The smart contract is not connected.", true);
+                };
+            }
+            
+            if(pageName === 'attestation') {
+                const form = document.getElementById('attestation-form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    showToaster("This feature is a UI prototype. The smart contract is not connected.", true);
+                }
+            }
+        }
+        
+        function showApp() {
+            landingPage.classList.add('hidden');
+            appContainer.classList.remove('hidden');
+            connectView.classList.remove('hidden');
+        }
+        
+        function updateUIForLogin() {
+            const shortAddress = `${state.publicKey.toBase58().substring(0, 4)}...${state.publicKey.toBase58().substring(state.publicKey.toBase58().length - 4)}`;
+            
+            // Show main app
+            connectView.classList.add('hidden');
+            sidebar.classList.remove('hidden');
+            mobileNav.classList.remove('md:hidden');
+            walletInfoSidebar.classList.remove('hidden');
+
+            // Update wallet info
+            document.getElementById('wallet-name-sidebar').innerText = state.walletName;
+            document.getElementById('wallet-address-sidebar').innerText = shortAddress;
+            connectButtonMobile.innerText = shortAddress;
+            connectButtonMobile.disabled = true;
+
+            // Load default page
+            showPage('wallet');
+        }
+
+        function updateUIForLogout() {
+            // Show connect view
+            connectView.classList.remove('hidden');
+
+            // Hide main app elements
+            sidebar.classList.add('hidden');
+            mobileNav.classList.add('md:hidden');
+            walletInfoSidebar.classList.add('hidden');
+
+            // Reset mobile connect button
+            connectButtonMobile.innerText = "Connect Wallet";
+            connectButtonMobile.disabled = false;
+            
+            // Clear page
+            pageContainer.innerHTML = "";
+            
+            // If they disconnect, show the landing page again
+            landingPage.classList.remove('hidden');
+            appContainer.classList.add('hidden');
+            connectView.classList.add('hidden');
+        }
+        
+        function showToaster(message, isError = false) {
+            const toaster = document.getElementById('toaster');
+            toaster.innerText = message;
+            toaster.classList.toggle('bg-rose-600', isError);
+            toaster.classList.toggle('bg-green-600', !isError);
+            
+            toaster.classList.remove('translate-x-[120%]');
+            toaster.classList.add('translate-x-0');
+            
+            setTimeout(() => {
+                toaster.classList.add('translate-x-[120%]');
+                toaster.classList.remove('translate-x-0');
+            }, 4000);
+        }
+
+        function openModal(htmlContent) {
+            modalContent.innerHTML = htmlContent;
+            modalBackdrop.classList.remove('hidden');
+            lucide.createIcons(); // Re-render icons inside modal
+
+            // Add modal-specific listeners
+            document.getElementById('modal-close-button').onclick = closeModal;
+            document.getElementById('modal-backdrop').onclick = closeModal;
+            document.getElementById('modal-content').onclick = (e) => e.stopPropagation();
+            
+            const shareForm = document.getElementById('share-form');
+            if (shareForm) {
+                shareForm.onsubmit = handleShareFormSubmit;
+            }
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('hidden');
+            modalContent.innerHTML = "";
+        }
+        
+        function handleShareFormSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const selectedIds = formData.getAll('nft-ids');
+            
+            if (selectedIds.length === 0) {
+                showToaster("Please select at least one credential.", true);
+                return;
+            }
+
+            const encodedIds = btoa(JSON.stringify(selectedIds));
+            const newLink = `${window.location.origin}/share/${encodedIds}`;
+            
+            const outputDiv = document.getElementById('share-link-output');
+            const outputInput = document.getElementById('share-link-input');
+            
+            outputInput.value = newLink;
+            outputDiv.classList.remove('hidden');
+            
+            // Copy to clipboard
+            outputInput.select();
+            document.execCommand('copy');
+            showToaster("Shareable link copied to clipboard!");
+        }
+
+        // --- Web3 Functions ---
+
+        async function connectWallet() {
+            const provider = window.solana;
+            if (provider && provider.isPhantom) {
+                try {
+                    const resp = await provider.connect();
+                    state.publicKey = resp.publicKey;
+                    state.walletName = provider.name || "Phantom";
+                    state.connected = true;
+                    console.log("Wallet connected:", state.publicKey.toBase58());
+                    updateUIForLogin();
+                } catch (err) {
+                    console.error("User rejected connection:", err);
+                    showToaster("Wallet connection failed.", true);
+                }
+            } else {
+                connectError.classList.remove('hidden');
+            }
+        }
+
+        async function disconnectWallet() {
+            const provider = window.solana;
+            if (provider && provider.isPhantom) {
+                await provider.disconnect();
+            }
+            state.connected = false;
+            state.publicKey = null;
+            state.walletName = "";
+            console.log("Wallet disconnected.");
+            updateUIForLogout();
+        }
+
+        async function fetchAndRenderNfts() {
+            if (!state.publicKey) return;
+
+            try {
+                // 1. Find all token accounts
+                const tokenAccounts = await connection.getParsedTokenAccountsByOwner(state.publicKey, {
+                    programId: new solanaWeb3.PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA')
+                });
+
+                // 2. Filter for NFTs (amount == 1 and decimals == 0)
+                const nftAccounts = tokenAccounts.value.filter(acc => {
+                    const data = acc.account.data.parsed.info;
+                    return data.tokenAmount.uiAmount === 1 && data.tokenAmount.decimals === 0;
+                }).map(acc => new solanaWeb3.PublicKey(acc.account.data.parsed.info.mint));
+
+                if (nftAccounts.length === 0) {
+                    renderNfts([]); // Render empty state
+                    return;
+                }
+                
+                // 3. Get Metadata PDAs for each mint
+                const metadataPDAs = await Promise.all(nftAccounts.map(mint =>
+                    solanaWeb3.PublicKey.findProgramAddress(
+                        [Buffer.from('metadata'), METADATA_PROGRAM_ID.toBuffer(), mint.toBuffer()],
+                        METADATA_PROGRAM_ID
+                    )
+                ));
+                
+                // 4. Fetch Metadata Accounts
+                const metadataAccounts = await connection.getMultipleAccountsInfo(metadataPDAs.map(pda => pda[0]));
+
+                // 5. Fetch off-chain JSON for valid sNFTs
+                const nftDataPromises = metadataAccounts.map(async (accountInfo, index) => {
+                    if (!accountInfo) return null;
+                    try {
+                        const uriString = Buffer.from(accountInfo.data).toString('utf-8');
+                        const uriMatch = uriString.match(/https?:\/\/[^\s\0]+/);
+                        if (!uriMatch) return null;
+
+                        const uri = uriMatch[0].replace(/\0/g, ''); // Clean up null chars
+                        
+                        const response = await fetch(uri);
+                        if (!response.ok) return null;
+                        const json = await response.json();
+
+                        // 6. Filter by our App's symbol
+                        if (json.symbol !== APP_SYMBOL) return null;
+
+                        return {
+                            id: nftAccounts[index].toBase58(),
+                            name: json.name,
+                            imageUrl: json.image,
+                            issuer: json.attributes?.find(a => a.trait_type === 'issuer')?.value || 'Unknown',
+                            description: json.description,
+                            type: json.attributes?.find(a => a.trait_type === 'type')?.value || 'Generic',
+                            solscanUrl: `https://solscan.io/token/${nftAccounts[index].toBase58()}?cluster=devnet`
+                        };
+                    } catch (e) {
+                        console.warn("Failed to parse metadata:", e);
+                        return null;
+                    }
+                });
+
+                const fetchedNfts = (await Promise.all(nftDataPromises)).filter(Boolean); // Filter nulls
+                state.nfts = fetchedNfts; // Save to global state for share modal
+                renderNfts(fetchedNfts);
+
+            } catch (err) {
+                console.error("Error fetching NFTs:", err);
+                showToaster("Failed to fetch credentials.", true);
+                renderNfts([]); // Render empty state on error
+            }
+        }
+        
+        function renderNfts(nfts) {
+            const grid = document.getElementById('nft-grid');
+            if (!grid) return; // Page not visible
+
+            if (nfts.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 lg:col-span-3 xl:col-span-4 text-center p-10 bg-slate-800 rounded-lg">
+                        <i data-lucide="inbox" class="w-16 h-16 mx-auto text-slate-500"></i>
+                        <h3 class="mt-4 text-xl font-medium text-white">Your VeriPort is empty.</h3>
+                        <p class="text-slate-400 mt-2">Mint a test sNFT with the symbol '${APP_SYMBOL}' on devnet to see it appear here.</p>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+            
+            grid.innerHTML = nfts.map(nft => {
+                const typeColor = {
+                    'PoE': 'bg-green-500',
+                    'Hackathon': 'bg-blue-500',
+                    'Skill': 'bg-red-500',
+                    'Contribution': 'bg-teal-500',
+                    'Generic': 'bg-gray-500'
+                }[nft.type] || 'bg-gray-500';
+
+                return `
+                    <div class="nft-card bg-slate-800 rounded-xl shadow-lg border border-slate-700 flex flex-col">
+                        <div class="aspect-square w-full bg-slate-900 rounded-t-xl overflow-hidden">
+                            <img src="${nft.imageUrl}" alt="${nft.name}" class="w-full h-full object-cover" 
+                                 onError="this.src='https://placehold.co/600x600/1e293b/334155?text=Error'">
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-lg font-semibold text-white truncate">${nft.name}</h3>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded ${typeColor}">${nft.type}</span>
+                            </div>
+                            <p class="text-sm text-slate-400">
+                                Issued by: <span class="font-medium text-slate-300">${nft.issuer}</span>
+                            </p>
+                            <p class="text-sm text-slate-400 mt-3 h-10 overflow-hidden">
+                                ${nft.description}
+                            </p>
+                            <div class="mt-auto pt-4">
+                                <a href="${nft.solscanUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="flex items-center justify-center text-xs text-indigo-400 hover:text-indigo-300">
+                                    View on Solscan <i data-lucide="external-link" class="w-3 h-3 ml-1.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+            
+            lucide.createIcons();
+        }
+
+        // --- Event Listeners ---
+        window.onload = () => {
+            // Check for wallet on load
+            if (window.solana && window.solana.isPhantom) {
+                console.log("Phantom wallet found.");
+                // Try to auto-connect
+                window.solana.connect({ onlyIfTrusted: true })
+                    .then(resp => {
+                        console.log("Auto-connected.");
+                        state.publicKey = resp.publicKey;
+                        state.walletName = window.solana.name || "Phantom";
+                        state.connected = true;
+                        
+                        // Show the app, *then* show the connect view (which will be hidden)
+                        landingPage.classList.add('hidden');
+                        appContainer.classList.remove('hidden');
+                        connectView.classList.add('hidden'); // Hide connect overlay
+                        
+                        updateUIForLogin();
+                    })
+                    .catch(() => {
+                        console.log("Not auto-connected.");
+                        // By default, just show the landing page
+                        landingPage.classList.remove('hidden');
+                        appContainer.classList.add('hidden');
+                        connectView.classList.add('hidden');
+                    });
+            } else {
+                // No phantom, just show landing page
+                landingPage.classList.remove('hidden');
+                appContainer.classList.add('hidden');
+                connectView.classList.add('hidden');
+            }
+
+            // Launch App / Connect Buttons
+            const launchButtons = [launchAppButton, launchAppButtonHero, connectButtonMain, connectButtonMobile];
+            launchButtons.forEach(btn => {
+                btn.onclick = () => {
+                    if (!state.connected) {
+                        landingPage.classList.add('hidden');
+                        appContainer.classList.remove('hidden'); // Show app shell
+                        connectView.classList.remove('hidden'); // Show connect overlay
+                        
+                        // If main connect button, trigger wallet
+                        if (btn.id === 'connect-button-main') {
+                            connectWallet();
+                        }
+                    }
+                };
+            });
+            
+            // Re-trigger connect from modal
+            connectButtonMain.onclick = connectWallet;
+
+            // Disconnect Button
+            disconnectButton.onclick = disconnectWallet;
+
+            // Nav Links
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+                link.onclick = (e) => {
+                    e.preventDefault();
+                    showPage(link.dataset.page);
+                };
+            });
+
+            // Init Icons
+            lucide.createIcons();
+        };
+
+    </script>
+</body>
+</html>
